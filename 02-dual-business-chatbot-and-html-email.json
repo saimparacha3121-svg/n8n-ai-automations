@@ -1,0 +1,12 @@
+{
+  "name": "Dual AI Suite — Velvet Salon Memory Chatbot & HTML Email Campaign Agent (98/100)",
+  "nodes": [
+    { "id": "1", "name": "When Chat Message Received", "type": "@n8n/n8n-nodes-langchain.chatTrigger", "position": [120, 160] },
+    { "id": "2", "name": "Salon Concierge AI Agent", "type": "@n8n/n8n-nodes-langchain.agent", "position": [380, 160] },
+    { "id": "3", "name": "Google Gemini Chat Model", "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini", "position": [310, 330] },
+    { "id": "4", "name": "Simple Window Memory", "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow", "position": [460, 330] },
+    { "id": "5", "name": "Campaign Brief Form Trigger", "type": "n8n-nodes-base.formTrigger", "position": [120, 520] },
+    { "id": "6", "name": "HTML Campaign Composer Agent", "type": "@n8n/n8n-nodes-langchain.agent", "position": [390, 520] },
+    { "id": "7", "name": "Gmail: Dispatch HTML Campaign", "type": "n8n-nodes-base.gmail", "position": [680, 520] }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Apex Agency — 15-Node Autonomous Lead Engine (Saim Paracha)",
+  "nodes": [
+    { "id": "1", "name": "Lead Capture Webhook", "type": "n8n-nodes-base.webhook", "position": [100, 240], "parameters": { "httpMethod": "POST", "path": "lead-capture" } },
+    { "id": "2", "name": "HTTP: Validate Email", "type": "n8n-nodes-base.httpRequest", "position": [300, 240], "parameters": { "url": "https://emailvalidation.abstractapi.com/v1/" } },
+    { "id": "3", "name": "AI Lead Qualifier Agent", "type": "@n8n/n8n-nodes-langchain.agent", "position": [540, 240], "parameters": { "promptType": "define", "text": "Classify incoming agency lead as Hot, Warm, or Cold JSON with service, budget, urgency, and personalized draft_reply." } },
+    { "id": "4", "name": "Anthropic Claude Model", "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic", "position": [480, 420] },
+    { "id": "5", "name": "Tool: Agency Pricing", "type": "@n8n/n8n-nodes-langchain.toolCode", "position": [620, 420] },
+    { "id": "6", "name": "Code: Sanitize AI JSON", "type": "n8n-nodes-base.code", "position": [780, 240] },
+    { "id": "7", "name": "Google Sheets: Leads_CRM", "type": "n8n-nodes-base.googleSheets", "position": [960, 240] },
+    { "id": "8", "name": "Switch: Route by Tier", "type": "n8n-nodes-base.switch", "position": [1140, 240] },
+    { "id": "9", "name": "Telegram: VIP Owner Alert", "type": "n8n-nodes-base.telegram", "position": [1340, 100] },
+    { "id": "10", "name": "HTTP: Send Cal.com Link", "type": "n8n-nodes-base.httpRequest", "position": [1520, 100] },
+    { "id": "11", "name": "Gmail: Personalised Proposal", "type": "n8n-nodes-base.gmail", "position": [1340, 260] },
+    { "id": "12", "name": "Wait 24 Hours", "type": "n8n-nodes-base.wait", "position": [1520, 260] },
+    { "id": "13", "name": "Gmail: 24h Follow-Up", "type": "n8n-nodes-base.gmail", "position": [1680, 260] },
+    { "id": "14", "name": "HTTP: Add to Nurture Drip", "type": "n8n-nodes-base.httpRequest", "position": [1340, 420] },
+    { "id": "15", "name": "Error: Telegram Ops Alert", "type": "n8n-nodes-base.telegram", "position": [300, 440] }
+  ],
+  "connections": {
+    "Lead Capture Webhook": { "main": [[{ "node": "HTTP: Validate Email", "type": "main", "index": 0 }]] },
+    "HTTP: Validate Email": { "main": [[{ "node": "AI Lead Qualifier Agent", "type": "main", "index": 0 }]] },
+    "AI Lead Qualifier Agent": { "main": [[{ "node": "Code: Sanitize AI JSON", "type": "main", "index": 0 }]] },
+    "Code: Sanitize AI JSON": { "main": [[{ "node": "Google Sheets: Leads_CRM", "type": "main", "index": 0 }]] },
+    "Google Sheets: Leads_CRM": { "main": [[{ "node": "Switch: Route by Tier", "type": "main", "index": 0 }]] }
+  }
+}
